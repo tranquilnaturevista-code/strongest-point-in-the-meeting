@@ -20,6 +20,8 @@ ENTRY = (
 def main() -> None:
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
+    # Gate guard: the bounty only judges entries of 1-200 characters.
+    assert 1 <= len(ENTRY) <= 200, len(ENTRY)
     output.write_text(ENTRY + "\n", encoding="utf-8")
 
 
